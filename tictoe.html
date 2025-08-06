@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Tictoe game</h2>
+    <p id="board">
+        (.) (.) (.)<br>
+        (.) (.) (.)<br>
+        (.) (.) (.)<br>
+    </p>
+    <button id="changevalue" onclick="changeValue()">Change value</button>
+    <script>
+        let board = [["(.)", "(.)", "(.)"],
+                     ["(.)", "(.)", "(.)"],
+                     ["(.)", "(.)", "(.)"]];
+        let currentplayer = "x";
+        function changeValue(){
+            var x=prompt("Enter row position of "+ currentplayer+ " (0-2):");
+            var y=prompt("Enter column position of "+currentplayer+" (0-2):");
+            while(board[x][y] !== "(.)" || x<0 || x>2 || y<0 || y>2){
+                x = prompt("Enter again row position of " + currentplayer + " (0-2):");
+                y = prompt("Enter again column position of " + currentplayer + " (0-2):");
+            }
+            board[x][y]=currentplayer;
+            if(currentplayer === "x") currentplayer = "o";
+            else currentplayer = "x";
+            document.getElementById("board").innerHTML = board[0].join(" ") + "<br>" + board[1].join(" ") + "<br>" + board[2].join(" ");
+            if(board[0][0] === board[0][1] && board[0][1] === board[0][2] && board[0][0] !== "(.)" ||
+               board[1][0] === board[1][1] && board[1][1] === board[1][2] && board[1][0] !== "(.)" ||
+               board[2][0] === board[2][1] && board[2][1] === board[2][2] && board[2][0] !== "(.)" ||
+               board[0][0] === board[1][0] && board[1][0] === board[2][0] && board[0][0] !== "(.)" ||
+               board[0][1] === board[1][1] && board[1][1] === board[2][1] && board[0][1] !== "(.)" ||
+               board[0][2] === board[1][2] && board[1][2] === board[2][2] && board[0][2] !== "(.)" ||
+               board[0][0] === board[1][1] && board[1][1] === board[2][2] && board[0][0] !== "(.)" ||
+               board[0][2] === board[1][1] && board[1][1] === board[2][0] && board[0][2] !== "(.)") {
+                alert("Player " + (currentplayer === "x" ? "o" : "x") + " wins!");
+            }
+        }
+    </script>
+</body>
+</html>
